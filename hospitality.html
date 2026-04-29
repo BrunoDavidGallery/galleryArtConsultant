@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hospitality Art Consulting St. Louis | Bruno David Gallery</title>
+<meta name="description" content="Bruno David Gallery curates art for luxury hotels and resorts. 21C Museum Hotel, Crockfords Palace Las Vegas, Knight Center Hotel at Washington University.">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root { --black: #0a0a0a; --white: #f8f6f3; --mid-gray: #6b6560; --accent: #8b7355; --deep: #1a1816; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'DM Sans', sans-serif; background: #ffffff; color: var(--black); overflow-x: hidden; -webkit-font-smoothing: antialiased; }
+
+  nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; padding: 28px 48px; display: flex; justify-content: space-between; align-items: center; background: rgba(255,255,255,0.96); backdrop-filter: blur(16px); border-bottom: 1px solid rgba(0,0,0,0.04); transition: all 0.4s ease; }
+  nav.scrolled { padding: 18px 48px; }
+  .logo { font-size: 15px; font-weight: 500; letter-spacing: 4px; text-transform: uppercase; color: var(--black); text-decoration: none; }
+  .nav-links { display: flex; gap: 32px; align-items: center; }
+  .nav-links a { font-size: 11px; letter-spacing: 1.8px; text-transform: uppercase; text-decoration: none; color: var(--black); opacity: 0.5; transition: opacity 0.3s; }
+  .nav-links a:hover { opacity: 1; }
+  .nav-cta { padding: 10px 24px; background: var(--black) !important; color: #fff !important; font-size: 10px !important; letter-spacing: 1.8px; border: none; cursor: pointer; opacity: 1 !important; }
+  .menu-toggle { display: none; flex-direction: column; gap: 5px; background: none; border: none; cursor: pointer; padding: 4px; z-index: 101; }
+  .menu-toggle span { display: block; width: 22px; height: 1.5px; background: var(--black); transition: all 0.3s ease; }
+  .menu-toggle.active span:nth-child(1) { transform: rotate(45deg) translate(4px, 4px); }
+  .menu-toggle.active span:nth-child(2) { opacity: 0; }
+  .menu-toggle.active span:nth-child(3) { transform: rotate(-45deg) translate(4px, -4px); }
+
+  .page-header { padding: 140px 48px 60px; max-width: 1200px; margin: 0 auto; }
+  .breadcrumb { font-size: 11px; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 24px; color: var(--black); opacity: 0.35; }
+  .breadcrumb a { color: var(--black); text-decoration: none; opacity: 0.7; }
+  .breadcrumb a:hover { opacity: 1; }
+  .page-header h1 { font-family: 'Cormorant Garamond', serif; font-size: clamp(36px, 5vw, 60px); font-weight: 300; line-height: 1.15; margin-bottom: 20px; }
+  .page-header p { font-size: 15px; line-height: 1.8; color: var(--mid-gray); font-weight: 300; max-width: 550px; }
+
+  .projects { max-width: 1200px; margin: 0 auto; padding: 0 48px 80px; }
+
+  .project { margin-bottom: 72px; }
+  .project:last-child { margin-bottom: 0; }
+  .project-header { padding-bottom: 20px; margin-bottom: 28px; border-bottom: 1px solid rgba(0,0,0,0.06); }
+  .project-header h2 { font-family: 'Cormorant Garamond', serif; font-size: 26px; font-weight: 400; margin-bottom: 6px; }
+  .project-header .meta { font-size: 12px; color: var(--mid-gray); font-weight: 300; }
+  .project-header .meta strong { font-weight: 500; color: var(--black); opacity: 0.4; font-size: 10px; letter-spacing: 1.5px; text-transform: uppercase; }
+
+  .gallery { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .gallery-item { }
+  .gallery-item img { width: 100%; height: auto; display: block; }
+  .gallery-item:hover img { opacity: 0.88; transition: opacity 0.3s ease; }
+  .gallery-item .caption { margin-top: 10px; font-size: 11px; color: var(--black); opacity: 0.35; font-weight: 300; }
+
+  .cta-section { text-align: center; padding: 80px 48px; border-top: 1px solid rgba(0,0,0,0.06); }
+  .cta-section h2 { font-family: 'Cormorant Garamond', serif; font-size: 32px; font-weight: 300; margin-bottom: 16px; }
+  .cta-section p { font-size: 14px; color: var(--mid-gray); font-weight: 300; max-width: 420px; margin: 0 auto 32px; line-height: 1.7; }
+  .btn { display: inline-block; padding: 14px 36px; font-size: 10px; font-weight: 500; letter-spacing: 2px; text-transform: uppercase; text-decoration: none; transition: all 0.3s; font-family: 'DM Sans', sans-serif; }
+  .btn-dark { background: var(--black); color: #fff; }
+  .btn-dark:hover { background: var(--accent); }
+  .btn-outline { background: transparent; color: var(--black); border: 1px solid rgba(0,0,0,0.15); margin-left: 12px; }
+  .btn-outline:hover { border-color: var(--black); }
+
+  footer { background: var(--deep); padding: 48px 48px 32px; display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 40px; }
+  .footer-brand .logo { color: #fff; font-size: 14px; }
+  .footer-brand p { font-size: 12px; color: rgba(255,255,255,0.4); margin-top: 10px; font-weight: 300; line-height: 1.6; }
+  .footer-contact { text-align: right; }
+  .footer-contact a { display: block; font-size: 12px; color: rgba(255,255,255,0.4); text-decoration: none; line-height: 1.8; font-weight: 300; transition: color 0.3s; }
+  .footer-contact a:hover { color: #fff; }
+  .footer-bottom { width: 100%; padding-top: 24px; border-top: 1px solid rgba(255,255,255,0.06); font-size: 10px; color: rgba(255,255,255,0.25); letter-spacing: 1px; }
+
+  @media (max-width: 900px) {
+    .menu-toggle { display: flex; }
+    .nav-links { display: flex; position: fixed; top: 0; right: -100%; width: 280px; height: 100vh; background: #fff; flex-direction: column; padding: 100px 40px 40px; gap: 28px; transition: right 0.4s ease; box-shadow: -8px 0 32px rgba(0,0,0,0.08); }
+    .nav-links.open { right: 0; }
+    nav { padding: 16px 24px; }
+    .page-header { padding: 120px 24px 40px; }
+    .projects { padding: 0 24px 60px; }
+    .gallery { grid-template-columns: 1fr; }
+    .cta-section { padding: 60px 24px; }
+  }
+</style>
+</head>
+<body>
+
+<nav id="nav">
+  <a href="https://www.brunodavidgallery.com/" class="logo">Bruno David Gallery</a>
+  <button class="menu-toggle" id="menuToggle" aria-label="Menu"><span></span><span></span><span></span></button>
+  <div class="nav-links" id="navLinks">
+    <a href="v3.html">Consulting</a>
+    <a href="v3.html#sectors">Sectors</a>
+    <a href="v3.html#contact" class="nav-cta">Request Consultation</a>
+  </div>
+</nav>
+
+<div class="page-header">
+  <div class="breadcrumb"><a href="v3.html">Art Consulting</a> &nbsp;/&nbsp; Hospitality</div>
+  <h1>Hospitality</h1>
+  <p>Curating immersive art experiences for luxury hotels and resorts that elevate brand identity and define the guest experience.</p>
+</div>
+
+<div class="projects">
+
+  <div class="project">
+    <div class="project-header">
+      <h2>21C Museum Hotel</h2>
+      <div class="meta"><strong>Artist</strong> Carmon Colangelo &nbsp;&nbsp;&nbsp; <strong>Scope</strong> 130 Paintings &nbsp;&nbsp;&nbsp; <strong>Location</strong> St. Louis, MO</div>
+    </div>
+    <div class="gallery">
+      <div class="gallery-item">
+        <img src="https://images.squarespace-cdn.com/content/v1/661ec73918efde78f404d4ad/98fdee26-5313-4c5c-b3c6-0c90af4870e0/Colangelo-Carmon_21C_Bruno-David-Gallery+%281%29.JPG" alt="Carmon Colangelo artwork at 21C Museum Hotel suite">
+        <div class="caption">Carmon Colangelo &mdash; Suite installation</div>
+      </div>
+      <div class="gallery-item">
+        <img src="https://images.squarespace-cdn.com/content/v1/661ec73918efde78f404d4ad/696bf211-3cc6-4b8d-8514-f66626792b33/Colangelo-Carmon_21C_Bruno-David-Gallery+%282%29.PNG" alt="Carmon Colangelo installation at 21C Hotel corridor">
+        <div class="caption">Carmon Colangelo &mdash; Corridor</div>
+      </div>
+      <div class="gallery-item">
+        <img src="https://images.squarespace-cdn.com/content/v1/661ec73918efde78f404d4ad/a9fedd19-13fa-449c-84fe-b393f40e6573/Colangelo-Carmon_21C_Bruno-David-Gallery+%281%29.PNG" alt="Carmon Colangelo art at 21C Museum Hotel">
+        <div class="caption">Carmon Colangelo &mdash; Installation view</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="project">
+    <div class="project-header">
+      <h2>Crockfords Palace, Resorts World Las Vegas</h2>
+      <div class="meta"><strong>Artist</strong> Chris Kahler &nbsp;&nbsp;&nbsp; <strong>Type</strong> Ultra-luxury Suite Installations &nbsp;&nbsp;&nbsp; <strong>Location</strong> Las Vegas, NV</div>
+    </div>
+    <div class="gallery">
+      <div class="gallery-item">
+        <img src="https://images.squarespace-cdn.com/content/v1/661ec73918efde78f404d4ad/652b7a70-5def-4422-9818-f76807cae02f/Palace+suite+at+Crockfords+Las+Vegas_Chris-Kahler+%281%29.jpg" alt="Chris Kahler artwork in Crockfords Palace suite">
+        <div class="caption">Chris Kahler &mdash; Palace Suite</div>
+      </div>
+      <div class="gallery-item">
+        <img src="https://images.squarespace-cdn.com/content/v1/661ec73918efde78f404d4ad/c0469717-4a2b-4d0f-8d6a-099446b3ffc7/Palace+suite+at+Crockfords+Las+Vegas_Chris-Kahler+%282%29.jpg" alt="Chris Kahler artwork at Crockfords Palace living area">
+        <div class="caption">Chris Kahler &mdash; Living Area</div>
+      </div>
+      <div class="gallery-item">
+        <img src="https://images.squarespace-cdn.com/content/v1/661ec73918efde78f404d4ad/4149a48b-9ff0-42b9-935e-bc0520740786/Palace+suite+at+Crockfords+Las+Vegas_Chris-Kahler+%283%29.jpg" alt="Chris Kahler installation at Crockfords Palace">
+        <div class="caption">Chris Kahler &mdash; Suite Detail</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="project">
+    <div class="project-header">
+      <h2>Knight Center Hotel, Washington University</h2>
+      <div class="meta"><strong>Type</strong> Lobby & Guest Floor Collection &nbsp;&nbsp;&nbsp; <strong>Location</strong> St. Louis, MO</div>
+    </div>
+    <div class="gallery">
+      <div class="gallery-item">
+        <img src="https://images.squarespace-cdn.com/content/v1/661ec73918efde78f404d4ad/6c02d2fe-f396-4222-9a88-ac2cc5f78679/Knight+Center+Hotel+Bruno+David+Gallery+%284%29.JPG" alt="Knight Center Hotel art installation lobby">
+        <div class="caption">Lobby installation</div>
+      </div>
+      <div class="gallery-item">
+        <img src="https://images.squarespace-cdn.com/content/v1/661ec73918efde78f404d4ad/c8f27fc8-0a38-4e37-a4fe-aaae21c20f53/Knight+Center+Hotel+Bruno+David+Gallery+%285%29.JPG" alt="Knight Center Hotel artwork">
+        <div class="caption">Guest floor</div>
+      </div>
+      <div class="gallery-item">
+        <img src="https://images.squarespace-cdn.com/content/v1/661ec73918efde78f404d4ad/f79201e1-7a03-4880-a803-63c6202f5f74/Bruno-David-Gallery_WashU-Hotel+%284%29.JPG" alt="WashU Hotel art installation">
+        <div class="caption">Installation detail</div>
+      </div>
+      <div class="gallery-item">
+        <img src="https://images.squarespace-cdn.com/content/v1/661ec73918efde78f404d4ad/12ee21b4-cdb8-4373-ac3a-bcb815cf215d/Knight+Center+Hotel+Bruno+David+Gallery+%282%29.JPG" alt="Knight Center Hotel corridor">
+        <div class="caption">Corridor</div>
+      </div>
+      <div class="gallery-item">
+        <img src="https://images.squarespace-cdn.com/content/v1/661ec73918efde78f404d4ad/6bdfa728-4912-45a5-9f52-83c44be9fffc/Knight+Center+Hotel+Bruno+David+Gallery+%281%29.JPG" alt="Knight Center Hotel artwork">
+        <div class="caption">Guest area</div>
+      </div>
+      <div class="gallery-item">
+        <img src="https://images.squarespace-cdn.com/content/v1/661ec73918efde78f404d4ad/cb20fdd7-16ca-423f-8e05-6d074910a035/Knight+Center+Hotel+Bruno+David+Gallery+%283%29.JPG" alt="Knight Center Hotel large installation">
+        <div class="caption">Installation view</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<div class="cta-section">
+  <h2>Start your hospitality project</h2>
+  <p>From new-build hotels to renovation refreshes, we deliver turn-key art programs that transform guest experiences.</p>
+  <a href="v3.html#contact" class="btn btn-dark">Request a Consultation</a>
+  <a href="v3.html" class="btn btn-outline">All Sectors</a>
+</div>
+
+<footer>
+  <div class="footer-brand">
+    <a href="https://www.brunodavidgallery.com/" class="logo">Bruno David Gallery</a>
+    <p>7513 Forsyth Boulevard<br>Saint Louis, MO 63105</p>
+  </div>
+  <div class="footer-contact">
+    <a href="tel:+13146962377">1.314.696.2377</a>
+    <a href="mailto:info@brunodavidgallery.com">info@brunodavidgallery.com</a>
+  </div>
+  <div class="footer-bottom">&copy; 1984&ndash;2026 Bruno David Gallery, Inc.</div>
+</footer>
+
+<script>
+  window.addEventListener('scroll', () => { document.getElementById('nav').classList.toggle('scrolled', window.scrollY > 60); });
+  const mt = document.getElementById('menuToggle'), nl = document.getElementById('navLinks');
+  mt.addEventListener('click', () => { mt.classList.toggle('active'); nl.classList.toggle('open'); });
+  nl.querySelectorAll('a').forEach(a => a.addEventListener('click', () => { mt.classList.remove('active'); nl.classList.remove('open'); }));
+</script>
+</body>
+</html>
